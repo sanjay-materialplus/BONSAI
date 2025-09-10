@@ -1,0 +1,58 @@
+services:
+  bonsai-backend:
+    build:
+      context: .  # The context is now the 'backend' folder itself
+      dockerfile: Dockerfile
+    container_name: bonsai-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    env_file:
+      - ./.env
+    depends_on:
+      bonsai-db:
+        condition: service_healthy
+      n8n:
+        condition: service_started
+    networks:
+      - bonsai-net
+
+  bonsai-db:
+    image: ankane/pgvector:latest
+    container_name: bonsai-db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    env_file:
+      - ./.env
+    ports:
+      - "5432:5432"
+    networks:
+      - bonsai-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  n8n:
+    image: n8nio/n8n
+    container_name: n8n
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./data:/data
+    environment:
+      - GENERIC_TIMEZONE=UTC
+    networks:
+      - bonsai-net
+
+# Define volumes and networks used by the core services
+volumes:
+  postgres_data:
+  n8n_data:
+
+networks:
+  bonsai-net:
+    driver: bridge

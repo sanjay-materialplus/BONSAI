@@ -1,0 +1,12 @@
+# /bonsai_platform/backend/Tiltfile
+
+# Define the live-update rules for the 'bonsai-backend' service.
+# The service name must match the one in your docker-compose.yml.
+docker_build(
+    'backend',
+    '.',  # Build context is the backend folder
+    live_update=[
+        # When any file changes, sync it into the '/app' directory inside the container.
+        sync('.', '/app')
+    ]
+)

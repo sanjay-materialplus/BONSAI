@@ -1,0 +1,84 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Production
+/build
+/dist
+/.next
+/out
+
+# Misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.log
+*.lock
+*.sqlite
+*.sqlite3
+
+# System
+Thumbs.db
+
+# IDEs
+/.idea/
+/.vscode/
+/.cursor/
+/.claude/
+/.gemini/
+/.qwen/
+/.superdesign/
+/.clinerules/
+/.kilocodemodes/
+/.roomodes/
+/.windsurfrules/
+
+# BMAD Framework
+/.bmad-core/
+/.bmad-creative-writing/
+/.bmad-infrastructure-devops/
+
+# Git
+/.git/
+
+# Documentation
+*.pdf
+*.docx
+
+# Backend specific
+/backend/.env
+/backend/.env.example
+/backend/*.log
+
+# Modules
+/modules/martech_agent/.env
+/modules/martech_agent/*.json
+/modules/martech_agent/*.csv
+/modules/martech_agent/*.txt
+
+# Data files
+/data/*
+
+# OS generated files
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Icon?
+*[Tt]humbs.db
+
+.github/
+.kilocodemodes
+.roomodes
+.windsurfrules
+BonsAI_project_brief_v_0.md
+CLAUDE.md
+
+frontend/.next/cache/
+frontend/.cache/
+frontend/.turbo/

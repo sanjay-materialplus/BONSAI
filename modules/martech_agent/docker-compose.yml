@@ -1,0 +1,51 @@
+services:
+  martech-api:
+    image: martech-api
+    build:
+      context: ../modules/martech_agent
+      dockerfile: ../modules/martech_agent/Dockerfile
+    container_name: martech-api
+    working_dir: /app
+    command: uvicorn customer_segment_app:app --host 0.0.0.0 --port 8000
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONUNBUFFERED=1
+    ports:
+      - "8100:8000"                 # host:container (avoid clashes)
+    volumes:
+      - ../modules/martech_agent/data:/app/data
+    networks: [bonsai-net]
+
+  martech-plot-server:
+    image: martech-plot-server
+    build:
+      context: ../modules/martech_agent
+      dockerfile: ../modules/martech_agent/Dockerfile.plot
+    container_name: martech-plot-server
+    working_dir: /app
+    ports:
+      - "8020:8020"
+    networks: [bonsai-net]
+    volumes:
+      - ../modules/martech_agent/data:/app/data
+    depends_on: [martech-api]
+
+  martech-summary-server:
+    image: martech-summary-server
+    build:
+      context: ../modules/martech_agent
+      dockerfile: ../modules/martech_agent/Dockerfile.summary
+    container_name: martech-summary-server
+    working_dir: /app
+    ports:
+      - "8030:8030"
+    networks: [bonsai-net]
+    volumes:
+      - ../modules/martech_agent/data:/app/data
+    depends_on: [martech-api]
+
+networks:
+  bonsai-net:
+    name: bonsai-net
+    external: true
+
